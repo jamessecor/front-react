@@ -1,9 +1,9 @@
 import React from 'react';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { Divider, Grid2 } from '@mui/material';
-import Stepper from './Stepper';
+import { Divider, Grid2, Stack } from '@mui/material';
 import { historyImages } from '../data/history';
+import Artwork from './Artwork';
 
 export const NavItemAboutUs = 'About Us';
 
@@ -38,12 +38,11 @@ const AboutUs = () => (
                         {'The Front was established in 2015 and continues to evolve as members come and go over the years. Here are some images from our early years.'}
                     </Typography>
 
-                    <Stepper
-                        images={historyImages}
-                        imageFolder='gallery/history'
-                        numberToDisplay={2.2}
-                        spacing={45}
-                    />
+                    <Stack spacing={2}>
+                        {historyImages.map((image) => (
+                            <Artwork image={image} folder={'gallery/history'} />
+                        ))}
+                    </Stack>
                     {/* <Divider sx={{ my: 5 }} />
 
                     <Typography textAlign={'center'} variant={'h5'} sx={{ pb: 1 }}>
