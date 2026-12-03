@@ -5,11 +5,11 @@ import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid2';
 import Typography from '@mui/material/Typography';
-import Stepper from './Stepper';
 import './Artists.css';
 import useImages from '../hooks/useImages';
 import { BiArrowBack } from 'react-icons/bi';
 import { Box, Divider, Stack } from '@mui/material';
+import Artwork from './Artwork';
 
 const Show = () => {
     const { name } = useParams();
@@ -24,8 +24,17 @@ const Show = () => {
         }
     }, [show]);
 
+    if (!show) return null
+
+    const showImages = show.images ?? [];
+    const hasVideos = !!show.videos?.length;
+
+
     return (
-        <Container>
+        <Container maxWidth={'lg'} sx={{ py: 3 }}>
+            <Button onClick={() => navigateTo('/shows')} startIcon={<BiArrowBack />}>
+                {'Back to shows'}
+            </Button>
             <Grid justifyContent={'center'} container={true} spacing={2}>
                 <Grid
                     justifyContent={'center'}
@@ -33,9 +42,6 @@ const Show = () => {
                     size={12}
                     sx={{ display: 'flex', flexDirection: 'column', pb: 2 }}
                 >
-                    <Button onClick={() => navigateTo('/shows')}>
-                        <BiArrowBack />{'Back to shows'}
-                    </Button>
                     {show?.superDisplayName
                         ? (
                             <Typography align={'center'} variant={'h5'}>
@@ -55,7 +61,7 @@ const Show = () => {
                         <Grid
                             size={{
                                 xs: 12,
-                                md: 4
+                                md: 7
                             }}
                         >
                             <img className={'image-rounded'} width={'100%'} src={getFullImagePath(show.featuredImage.src, 'shows')} />
@@ -69,7 +75,7 @@ const Show = () => {
                     <Grid
                         size={{
                             xs: 12,
-                            md: 8
+                            md: 5
                         }}
                         sx={{ pl: 3 }}
                     >
@@ -112,57 +118,51 @@ const Show = () => {
                             : null}
                     </Grid>
                 </Grid>
-                <Grid container direction={'row'}>
-                    {show?.images?.length && (
-                        <Grid
-                            justifyContent={'center'}
-                            alignItems={'stretch'}
-                            size={show.images.length > 2 ? 12 : 11}
-                            sx={{ pr: 2 }}
-                        >
-                            <Stepper
-                                images={show.images}
-                                imageFolder='shows'
-                                numberToDisplay={show?.images?.length > 2 ? 2.2 : 1}
-                                spacing={45}
-                            />
-                        </Grid>
-                    )}
-                    {show?.videos?.map((video) => (
-                        <Grid
-                            key={video.src}
-                            sx={{
-                                padding: 2
-                            }}
-                        >
-                            {video.type === 'YouTube'
-                                ? (
-                                    <iframe
-                                        width={'100%'}
-                                        height={'355px'}
-                                        src={video.src}
-                                        title={video.text}
-                                        allow={'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'}
-                                        referrerPolicy={'strict-origin-when-cross-origin'}
-                                        allowFullScreen={true}
-                                    />
-                                )
-                                : (
-
-                                    <video
-                                        controls={true}
-                                        src={video.src}
-                                        width={'100%'}
-                                        height={'355px'}
-                                        autoPlay={true}
-                                        loop={true}
-                                        muted={true}
-                                    />
-                                )}
-                        </Grid>
-                    ))}
-                </Grid>
             </Grid>
+            {(showImages.length > 0 || hasVideos) && (
+                <>
+                    <Divider sx={{ my: 5 }} />
+                    <Box sx={{ columnCount: { xs: 1, sm: 2, md: 3 }, columnGap: 3 }}>
+                        {showImages.map((image) => (
+                            <Box key={image.src} sx={{ breakInside: 'avoid', mb: 3 }}>
+                                <Artwork image={image} folder={'shows'} />
+                            </Box>
+                        ))}
+                    </Box>
+                </>
+            )}
+            {show?.videos?.map((video) => (
+                <Grid
+                    key={video.src}
+                    sx={{
+                        padding: 2
+                    }}
+                >
+                    {video.type === 'YouTube'
+                        ? (
+                            <iframe
+                                width={'100%'}
+                                height={'355px'}
+                                src={video.src}
+                                title={video.text}
+                                allow={'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'}
+                                referrerPolicy={'strict-origin-when-cross-origin'}
+                                allowFullScreen={true}
+                            />
+                        )
+                        : (
+                            <video
+                                controls={true}
+                                src={video.src}
+                                width={'100%'}
+                                height={'355px'}
+                                autoPlay={true}
+                                loop={true}
+                                muted={true}
+                            />
+                        )}
+                </Grid>
+            ))}
         </Container>
     )
 

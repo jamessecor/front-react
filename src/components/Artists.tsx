@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Box, Card, CardActionArea, CardContent, CardMedia, Container, Grid, Typography, alpha } from '@mui/material';
+import { Box, Card, CardActionArea, CardMedia, Container, Grid, Typography } from '@mui/material';
 import { artists } from '../data/artists';
 
 export const NavItemArtists = 'Artists';
@@ -13,8 +13,8 @@ const Artists = () => {
             <Grid container spacing={3}>
                 {artists.filter(artist => !artist.isNotMember).map((artist) => (
                     <Grid item key={artist.paramName} xs={6} sm={4} md={3} lg={2.4}>
-                        <Card 
-                            sx={{ 
+                        <Card
+                            sx={{
                                 height: '100%',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -28,16 +28,16 @@ const Artists = () => {
                                 }
                             }}
                         >
-                            <CardActionArea 
+                            <CardActionArea
                                 onClick={() => navigateTo(`/artists/${artist.paramName}`)}
-                                sx={{ 
+                                sx={{
                                     flexGrow: 1,
                                     display: 'flex',
                                     flexDirection: 'column',
                                     alignItems: 'stretch'
                                 }}
                             >
-                                <Box sx={{ 
+                                <Box sx={{
                                     position: 'relative',
                                     width: '100%',
                                     pt: '100%', // 1:1 aspect ratio
@@ -58,8 +58,8 @@ const Artists = () => {
                                             objectPosition: artist.thumbnail?.position || 'center',
                                             transition: 'transform 0.5s ease',
                                             '&:hover': {
-                                                transform: artist.thumbnail?.scale 
-                                                    ? `scale(${artist.thumbnail.scale * 1.05})` 
+                                                transform: artist.thumbnail?.scale
+                                                    ? `scale(${artist.thumbnail.scale * 1.05})`
                                                     : 'scale(1.05)'
                                             }
                                         }}
@@ -77,9 +77,9 @@ const Artists = () => {
                                             p: 2
                                         }}
                                     >
-                                        <Typography 
-                                            variant="subtitle1" 
-                                            color="white" 
+                                        <Typography
+                                            variant="subtitle1"
+                                            color="white"
                                             fontWeight="medium"
                                             sx={{
                                                 textShadow: '0 1px 3px rgba(0,0,0,0.5)',
